@@ -13,21 +13,25 @@
   /* --------------------------------------------------------------
      1. Reveal elements as they scroll into view
   -------------------------------------------------------------- */
+  // Content visible at load stays visible: only elements that start
+  // below the fold are marked "pending" and fade up when they arrive.
   var revealables = document.querySelectorAll(".reveal");
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    // No animation: show everything immediately
-    revealables.forEach(function (el) { el.classList.add("is-visible"); });
-  } else {
+  if (!reduceMotion && "IntersectionObserver" in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
+        entry.target.classList.remove("is-pending");
         revealObserver.unobserve(entry.target); // reveal once only
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-    revealables.forEach(function (el) { revealObserver.observe(el); });
+    revealables.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("is-pending");
+        revealObserver.observe(el);
+      }
+    });
   }
 
   /* --------------------------------------------------------------
@@ -112,8 +116,9 @@
     var button = project.querySelector(".toggle");
     var body = project.querySelector(".project-body");
     project.classList.toggle("is-open", open);
+    var title = project.querySelector("h3").textContent;
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? "Hide details" : "Show details";
+    button.setAttribute("aria-label", (open ? "Hide details: " : "Show details: ") + title);
     if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
   }
 
@@ -128,7 +133,10 @@
 
   projects.forEach(function (project) {
     setOpen(project, false); // start collapsed
-    project.querySelector(".toggle").addEventListener("click", function () {
+    // The whole header is a click target (the round button inside it is
+    // the keyboard-accessible control; its click bubbles up to here).
+    project.querySelector(".project-head").addEventListener("click", function (e) {
+      if (e.target.closest("a")) return; // let links behave normally
       setOpen(project, !project.classList.contains("is-open"));
       syncExpandAll();
     });

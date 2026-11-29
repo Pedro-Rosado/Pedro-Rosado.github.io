@@ -6,10 +6,11 @@
   <title>Pedro Rosado · Data Scientist</title>
   <meta name="description" content="Pedro Rosado, data scientist: machine learning in production, generative AI, forecasting, causal inference and optimization.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Mark JS as available before first paint, so reveal and collapse styles do not flicker -->
   <script>document.documentElement.classList.add("js");</script>
@@ -40,72 +41,71 @@
     <!-- ============================================================
          Hero: who I am and what I build
     ============================================================= -->
-    <section class="hero wrap">
-      <p class="eyebrow reveal">Data Scientist · Porto, Portugal</p>
-      <h1 class="reveal">Pedro Rosado</h1>
-      <p class="lede reveal">I build machine learning, generative AI, forecasting and causal inference solutions that people use every day, and I measure them by the hours, costs and decisions they change.</p>
-      <p class="hero-links reveal">
-        <a class="button" href="#projects">See the projects</a>
-        <a class="button button-ghost" href="assets/Pedro-Rosado-CV.pdf" download>Download CV</a>
-        <a class="text-link" href="https://github.com/Pedro-Rosado">GitHub</a>
-        <a class="text-link" href="https://www.linkedin.com/in/pedromsrosado">LinkedIn</a>
-      </p>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal">Data Scientist</p>
+        <h1 class="reveal">Pedro Rosado.</h1>
+        <p class="hero-tagline reveal"><span class="gradient-text">Models people actually use.</span></p>
+        <p class="lede reveal">Machine learning, generative AI, forecasting and causal inference, built end to end and measured by the hours, costs and decisions they change.</p>
+        <div class="hero-links reveal">
+          <a class="button" href="#projects">See the projects</a>
+          <a class="button button-secondary" href="assets/Pedro-Rosado-CV.pdf" download>Download CV</a>
+        </div>
+        <p class="hero-sub reveal">
+          <a class="chevron-link" href="https://github.com/Pedro-Rosado">GitHub</a>
+          <a class="chevron-link" href="https://www.linkedin.com/in/pedromsrosado">LinkedIn</a>
+        </p>
+      </div>
     </section>
 
     <!-- ============================================================
          About: what I do, then the capabilities behind it
     ============================================================= -->
     <section id="about" class="section wrap">
-      <h2 class="reveal">What I do</h2>
-      <div class="about reveal">
-        <p class="about-lead">I turn open business questions into models and tools that people rely on, from the first conversation to production and monitoring.</p>
-        <div class="about-body">
-          <p>I am a data scientist at MC Sonae, Portugal's largest retailer, where I lead projects end to end. My work spans machine learning in production, generative AI tools, forecasting, causal evaluation of pilots and large-scale optimization, on data with billions of rows.</p>
-          <p>I care about two things in equal measure: that the method is right (honest validation, the right unit of analysis, uncertainty reported) and that the people who use the result can understand it and act on it. Every day I also mentor the junior members of my team.</p>
-        </div>
-      </div>
+      <p class="section-eyebrow reveal">About</p>
+      <p class="statement reveal">I turn open business questions into <em>models and tools people rely on</em>, from the first conversation to production and monitoring. I lead projects end to end as a data scientist at MC Sonae, Portugal's largest retailer, and <em>mentor the junior members of my team every day</em>.</p>
 
-      <h3 class="subhead reveal">Capabilities</h3>
-      <div class="capabilities">
-        <article class="cap reveal">
-          <span class="cap-num">01</span>
+      <h2 class="section-title reveal">What I bring.</h2>
+      <div class="bento">
+        <article class="cap cap-wide cap-feature reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
           <h4>Applied AI &amp; LLMs</h4>
           <p>LLM agents with tool calling, knowledge bases that let Databricks Genie write SQL for non-technical users, semantic search with pgvector, and LLM-as-judge evaluation on cost, latency and correctness.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">02</span>
+        <article class="cap  reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
           <h4>Machine learning in production</h4>
-          <p>Gradient-boosted and deep models with walk-forward validation, tuned with Optuna, tracked with MLflow and run as daily jobs with monitoring.</p>
+          <p>Gradient-boosted and deep models with walk-forward validation, Optuna tuning, MLflow tracking and daily jobs with monitoring.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">03</span>
+        <article class="cap  reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V11M10 20V6M14 20v-8M18 20v-4"/></svg>
           <h4>Statistics &amp; causal inference</h4>
-          <p>Difference-in-differences with comparison groups, bootstrap confidence intervals, regression and pilot evaluation that holds up at the right unit of analysis.</p>
+          <p>Difference-in-differences, bootstrap confidence intervals and pilot evaluation at the right unit of analysis.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">04</span>
-          <h4>Forecasting &amp; time series</h4>
-          <p>Daily forecasts for thousands of series, quantile predictions for risk-aware planning, and intermittent or censored demand.</p>
+        <article class="cap  reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 4-6"/><path d="M16 9l5-3" stroke-dasharray="2 2.5"/><path d="M3 21h18"/></svg>
+          <h4>Forecasting</h4>
+          <p>Daily forecasts for thousands of series, with quantile predictions for risk-aware planning.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">05</span>
+        <article class="cap  reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
           <h4>Optimization</h4>
-          <p>Cost models and mathematical optimization that choose the best option for tens of thousands of items at once, with uncertainty built in.</p>
+          <p>Cost models and mathematical optimization for tens of thousands of items at once.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">06</span>
+        <article class="cap cap-wide reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
           <h4>Data at scale</h4>
           <p>PySpark and Databricks pipelines, and advanced SQL tuned for tables with billions of rows.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">07</span>
+        <article class="cap cap-wide reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
           <h4>Communication</h4>
-          <p>Reports, dashboards and presentations that leadership can act on, shared with more than 50 stakeholders.</p>
+          <p>Reports, dashboards and presentations that leadership acts on, shared with more than 50 stakeholders.</p>
         </article>
-        <article class="cap reveal">
-          <span class="cap-num">08</span>
+        <article class="cap cap-wide reveal">
+          <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><path d="M14 19.5c.4-2.4 1.6-3.9 3-3.9s2.7 1.5 3 3.9"/></svg>
           <h4>Mentoring</h4>
-          <p>Daily mentoring of junior data scientists: code reviews, modelling choices, and framing the business question before reaching for a model.</p>
+          <p>Every day I mentor the junior members of my team: code reviews, modelling choices, and framing the business question before reaching for a model.</p>
         </article>
       </div>
     </section>
@@ -115,18 +115,21 @@
          Each card: head (always visible) + body (opened by the toggle)
     ============================================================= -->
     <section id="projects" class="section wrap">
+      <p class="section-eyebrow reveal">Projects</p>
       <div class="section-head">
-        <h2 class="reveal">Projects</h2>
+        <h2 class="section-title reveal">Work that moved a number.</h2>
         <button type="button" class="expand-all" data-expanded="false">Expand all</button>
       </div>
-      <p class="section-intro reveal">Open a project to see the approach, the evidence and the result. Work projects are described without confidential data; open-source projects link to the code.</p>
+      <p class="section-intro reveal">Open any project for the approach, the evidence and the result. Work projects are described without confidential data; open-source projects link to the code.</p>
 
       <div class="project-list">
 
         <!-- Project 1: Databricks Genie knowledge base -->
         <article class="project reveal">
           <div class="project-head">
-            <p class="tags"><span class="tag tag-impact">1,000 hours saved per year</span><span class="tag">Generative AI</span><span class="tag">Work project</span></p>
+            <div class="metric"><span class="metric-value">1,000 h</span><span class="metric-label">saved per year</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Generative AI</span><span class="tag">Work project</span></p>
             <h3>Self-service data answers with Databricks Genie</h3>
             <p class="summary">A knowledge base and structure that let non-technical colleagues ask data questions in plain language, get the SQL that answers them and become autonomous, and that generate documentation for analytics projects.</p>
             <ul class="stack" aria-label="Tools used">
@@ -134,7 +137,8 @@
               <li style="--icon:url(assets/tools/sql.svg)">SQL</li>
               <li style="--icon:url(assets/tools/python.svg)">Python</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-genie">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-genie" aria-label="Show details: Self-service data answers with Databricks Genie"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-genie">
             <div class="project-body-inner">
@@ -180,7 +184,9 @@
         <!-- Project 2: warehouse workload forecasting -->
         <article class="project reveal">
           <div class="project-head">
-            <p class="tags"><span class="tag tag-impact">€20k saved per month</span><span class="tag">Machine learning</span><span class="tag">Work project</span></p>
+            <div class="metric"><span class="metric-value">€20k</span><span class="metric-label">saved per month</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Machine learning</span><span class="tag">Work project</span></p>
             <h3>Daily workload forecasting with quantile predictions</h3>
             <p class="summary">Machine learning models in production that forecast each day's warehouse workload with a range of risk levels, so team sizes are planned on data.</p>
             <ul class="stack" aria-label="Tools used">
@@ -191,7 +197,8 @@
               <li style="--icon:url(assets/tools/databricks.svg)">Databricks</li>
               <li style="--icon:url(assets/tools/apachespark.svg)">PySpark</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-workload">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-workload" aria-label="Show details: Daily workload forecasting with quantile predictions"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-workload">
             <div class="project-body-inner">
@@ -231,7 +238,9 @@
         <!-- Project 3: pack-size optimization -->
         <article class="project reveal">
           <div class="project-head">
-            <p class="tags"><span class="tag tag-impact">€100k saved per year</span><span class="tag">Optimization</span><span class="tag">Work project</span></p>
+            <div class="metric"><span class="metric-value">€100k</span><span class="metric-label">saved per year</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Optimization</span><span class="tag">Work project</span></p>
             <h3>Cost optimization at scale: the optimal pack size</h3>
             <p class="summary">How many units of a product should go in one box (how many bags of rice per case) so that total cost from warehouse to shelf is as low as possible, for 40,000 products in 400 stores.</p>
             <ul class="stack" aria-label="Tools used">
@@ -240,7 +249,8 @@
               <li style="--icon:url(assets/tools/databricks.svg)">Databricks</li>
               <li style="--icon:url(assets/tools/sql.svg)">SQL</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-pack">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-pack" aria-label="Show details: Cost optimization at scale: the optimal pack size"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-pack">
             <div class="project-body-inner">
@@ -283,7 +293,9 @@
         <!-- Project 4: causal analysis with difference-in-differences -->
         <article class="project reveal">
           <div class="project-head">
-            <p class="tags"><span class="tag tag-impact">~€10k net gain per month</span><span class="tag">Causal inference</span><span class="tag">Work project</span></p>
+            <div class="metric"><span class="metric-value">€10k</span><span class="metric-label">estimated net gain per month</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Causal inference</span><span class="tag">Work project</span></p>
             <h3>Did the parameter change really cut costs? A difference-in-differences study</h3>
             <p class="summary">Measuring whether lowering the target service level changed store costs, by comparing the stores that changed with shadow stores that did not.</p>
             <ul class="stack" aria-label="Tools used">
@@ -291,7 +303,8 @@
               <li style="--icon:url(assets/tools/sql.svg)">SQL</li>
               <li style="--icon:url(assets/tools/databricks.svg)">Databricks</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-did">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-did" aria-label="Show details: Did the parameter change really cut costs? A difference-in-differences study"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-did">
             <div class="project-body-inner">
@@ -332,6 +345,8 @@
         <!-- Project 5: LLM recommender (open source) -->
         <article class="project reveal">
           <div class="project-head">
+            <div class="metric"><span class="metric-value">4</span><span class="metric-label">LLMs compared on cost and quality</span></div>
+            <div class="project-main">
             <p class="tags"><span class="tag">Generative AI</span><span class="tag">Open source</span></p>
             <h3>LLM agent for product recommendations</h3>
             <p class="summary">A function-calling agent that recommends products using only what the data supports, without inventing stock, prices or items, with four models compared on cost and quality.</p>
@@ -341,7 +356,8 @@
               <li class="no-icon">pgvector</li>
               <li class="no-icon">OpenAI API</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-llm">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-llm" aria-label="Show details: LLM agent for product recommendations"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-llm">
             <div class="project-body-inner">
@@ -352,7 +368,7 @@
                   <dt>Result</dt>
                   <dd>Models compared on cost, latency and correctness. gpt-4.1-mini matched the larger model on most queries at a fraction of the cost, with model routing proposed for scale.</dd>
                 </dl>
-                <a class="text-link arrow" href="https://github.com/Pedro-Rosado/LLM-Driven-product-recommender">View the code on GitHub</a>
+                <a class="chevron-link" href="https://github.com/Pedro-Rosado/LLM-Driven-product-recommender">View the code on GitHub</a>
               </div>
               <figure class="project-figure">
                 <svg class="diagram" viewBox="0 0 520 300" role="img" aria-labelledby="diagram-title">
@@ -390,6 +406,8 @@
         <!-- Project 6: demand forecasting (open source) -->
         <article class="project reveal">
           <div class="project-head">
+            <div class="metric"><span class="metric-value">30,490</span><span class="metric-label">series forecast every day</span></div>
+            <div class="project-main">
             <p class="tags"><span class="tag tag-live">In progress</span><span class="tag">Forecasting</span><span class="tag">Open source</span></p>
             <h3>Demand forecasting, from forecast to decision</h3>
             <p class="summary">How accurate does a daily forecast need to be for 30,490 product × store series, and what is each point of error worth?</p>
@@ -399,7 +417,8 @@
               <li class="no-icon">LightGBM</li>
               <li class="no-icon">statsforecast</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-m5">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-m5" aria-label="Show details: Demand forecasting, from forecast to decision"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-m5">
             <div class="project-body-inner">
@@ -410,7 +429,7 @@
                   <dt>So far</dt>
                   <dd>60–85% of series are intermittent, and probable stockouts hide demand on up to 14% of selling days. A weekday profile is the baseline to beat, at WRMSSE 0.741.</dd>
                 </dl>
-                <a class="text-link arrow" href="https://github.com/Pedro-Rosado/retail-demand-forecasting">View the code on GitHub</a>
+                <a class="chevron-link" href="https://github.com/Pedro-Rosado/retail-demand-forecasting">View the code on GitHub</a>
               </div>
               <figure class="project-figure">
                 <img class="img-dark" src="assets/stockout_example.png" alt="Daily sales of one fast-moving item drop to zero for two weeks and then recover, a probable stockout highlighted." loading="lazy" width="1200" height="480">
@@ -423,6 +442,8 @@
         <!-- Project 7: annotator bias (open source) -->
         <article class="project reveal">
           <div class="project-head">
+            <div class="metric"><span class="metric-value">0.87</span><span class="metric-label">AUC with sentence embeddings</span></div>
+            <div class="project-main">
             <p class="tags"><span class="tag">NLP</span><span class="tag">Open source</span></p>
             <h3>Sexism detection and annotator bias in tweets</h3>
             <p class="summary">When six people label the same tweet, how much does the label depend on who they are, and does that help a classifier?</p>
@@ -432,7 +453,8 @@
               <li class="no-icon">XGBoost</li>
               <li class="no-icon">sentence-transformers</li>
             </ul>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-exist">Show details</button>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-exist" aria-label="Show details: Sexism detection and annotator bias in tweets"><span class="toggle-icon" aria-hidden="true"></span></button>
           </div>
           <div class="project-body" id="p-exist">
             <div class="project-body-inner">
@@ -443,7 +465,7 @@
                   <dt>Result</dt>
                   <dd>Sentence embeddings reach 0.87 AUC against 0.79 for hand-crafted features. Only age holds up as a driver of labelling once each annotator counts once.</dd>
                 </dl>
-                <a class="text-link arrow" href="https://github.com/Pedro-Rosado/sexism-detection-annotator-bias">View the code on GitHub</a>
+                <a class="chevron-link" href="https://github.com/Pedro-Rosado/sexism-detection-annotator-bias">View the code on GitHub</a>
               </div>
               <figure class="project-figure">
                 <img class="img-dark" src="assets/exist_model_comparison.png" alt="Dot plot of ROC AUC for three models: hand-picked features 0.81, TF-IDF 0.85 and sentence embeddings 0.87 on the dev set." loading="lazy" width="1200" height="550">
@@ -460,10 +482,11 @@
          Icons are single-colour SVGs (Simple Icons, CC0) used as CSS masks
     ============================================================= -->
     <section id="tools" class="section wrap">
-      <h2 class="reveal">Tools I work with</h2>
+      <p class="section-eyebrow reveal">Toolkit</p>
+      <h2 class="section-title reveal">The tools behind the work.</h2>
       <p class="section-intro reveal">From the data layer to the model to the report people read.</p>
 
-      <div class="tool-filters reveal" role="group" aria-label="Filter tools">
+      <div class="segmented reveal" role="group" aria-label="Filter tools">
         <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="chip" data-filter="data" aria-pressed="false">Data &amp; big data</button>
         <button type="button" class="chip" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
@@ -505,7 +528,8 @@
          Experience, education and the downloadable CV
     ============================================================= -->
     <section id="experience" class="section wrap">
-      <h2 class="reveal">Experience and education</h2>
+      <p class="section-eyebrow reveal">Experience</p>
+      <h2 class="section-title reveal">Where I have worked and studied.</h2>
       <div class="exp-layout">
         <ol class="timeline">
           <li class="reveal">
@@ -555,7 +579,7 @@
           <p class="cv-title">The full story on one page</p>
           <p>Experience, education, skills, courses and languages, in PDF.</p>
           <a class="button" href="assets/Pedro-Rosado-CV.pdf" download>Download CV (PDF)</a>
-          <a class="text-link" href="assets/Pedro-Rosado-CV.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+          <a class="chevron-link" href="assets/Pedro-Rosado-CV.pdf" target="_blank" rel="noopener">Open in a new tab</a>
         </aside>
       </div>
     </section>
@@ -563,7 +587,7 @@
 
   <footer id="contact" class="site-footer">
     <div class="wrap">
-      <h2>Contact</h2>
+      <h2 class="section-title">Let's talk.</h2>
       <p>I am happy to talk about machine learning, generative AI, forecasting, causal inference or any of these projects.</p>
       <ul class="contact-links">
         <li><a href="mailto:pmiguelrosado@gmail.com">pmiguelrosado@gmail.com</a></li>
