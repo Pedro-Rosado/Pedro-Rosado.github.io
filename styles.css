@@ -621,6 +621,8 @@ html:not(.js) .toggle { display: none; }
 .diagram text.strong { font-weight: 600; }
 .diagram text.small { font-size: 11.5px; fill: var(--muted); }
 .diagram .edge { stroke: #636366; stroke-width: 1.2; }
+.diagram .edge-accent { stroke: var(--link); stroke-width: 1.6; }
+.diagram .arrow-head { fill: #8e8e93; }
 
 /* ------------------------------------------------------------------
    Tools: segmented control and a grid of small tiles
@@ -791,9 +793,71 @@ html:not(.js) .toggle { display: none; }
   .cv-card { position: static; }
 }
 
+/* Phone menu button: hidden on wider screens */
+.nav-menu { display: none; }
+
 @media (max-width: 680px) {
-  .nav ul { display: none; }
-  .nav-cv { margin-left: auto; }
+  .nav-cv { margin-left: auto; padding: 0.5rem 1rem; }
+
+  .nav-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  /* Two bars drawn with the span and its pseudo-elements */
+  .nav-menu span, .nav-menu span::before, .nav-menu span::after {
+    display: block;
+    width: 17px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.35s var(--ease), background 0.2s;
+  }
+  .nav-menu span { background: transparent; position: relative; }
+  .nav-menu span::before, .nav-menu span::after { content: ""; position: absolute; left: 0; }
+  .nav-menu span::before { transform: translateY(-3.5px); }
+  .nav-menu span::after { transform: translateY(3.5px); }
+  .menu-open .nav-menu span::before { transform: rotate(45deg); }
+  .menu-open .nav-menu span::after { transform: rotate(-45deg); }
+
+  /* The link list becomes a full-width panel under the bar */
+  .nav ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0.5rem max(var(--gutter), env(safe-area-inset-right, 0px)) 1.5rem max(var(--gutter), env(safe-area-inset-left, 0px));
+    background: rgba(22, 22, 23, 0.96);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s 0.3s;
+  }
+  .menu-open .nav ul {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .nav ul a {
+    display: block;
+    padding: 0.7rem 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
   .bento { grid-template-columns: 1fr; }
   .cap-wide { grid-column: auto; }
   .metric { flex-direction: column; align-items: flex-start; gap: 0.3rem; }

@@ -105,7 +105,30 @@
     });
   });
   /* --------------------------------------------------------------
-     5. Collapsible projects
+     5. Phone menu: opens a panel with the section links
+  -------------------------------------------------------------- */
+  var menuButton = document.querySelector(".nav-menu");
+
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  if (menuButton) {
+    menuButton.addEventListener("click", function () {
+      setMenu(!header.classList.contains("menu-open"));
+    });
+    // Close after choosing a section, on Escape, or when tapping outside
+    navLinks.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    document.addEventListener("click", function (e) {
+      if (!header.contains(e.target)) setMenu(false);
+    });
+  }
+
+  /* --------------------------------------------------------------
+     6. Collapsible projects
      Collapsed bodies are made `inert`, so hidden links cannot be
      reached with the keyboard or read by screen readers.
   -------------------------------------------------------------- */
