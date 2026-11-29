@@ -70,7 +70,7 @@
         <article class="cap cap-wide cap-feature reveal">
           <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
           <h4>Applied AI &amp; LLMs</h4>
-          <p>LLM agents with tool calling, knowledge bases that let Databricks Genie write SQL for non-technical users, semantic search with pgvector, and LLM-as-judge evaluation on cost, latency and correctness.</p>
+          <p>LLM agents with tool calling, knowledge bases (business concepts, tables, partitions, joins) that let Databricks Genie write SQL for non-technical users, semantic search with pgvector, and LLM-as-judge evaluation on cost, latency and correctness.</p>
         </article>
         <article class="cap  reveal">
           <svg class="cap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
@@ -146,7 +146,7 @@
                 <dt>Problem</dt>
                 <dd>Business teams depended on technical teams for every data question, and analytics projects were slow to document.</dd>
                 <dt>Approach</dt>
-                <dd>A knowledge base describing tables, columns, business definitions and trusted example queries, organised so that Genie can generate correct SQL. Users see the query behind each answer, so they learn and can work on their own.</dd>
+                <dd>A knowledge base that defines the business concepts to use, the tables and columns where each piece of information lives, and the technical details Genie needs to write correct SQL: partitions, required filters and how tables join. Users see the query behind each answer, so they learn and can work on their own.</dd>
                 <dt>Docs</dt>
                 <dd>The same knowledge base generates documentation for the analytics teams' projects.</dd>
                 <dt>Result</dt>
@@ -163,8 +163,8 @@
                   <line class="edge" x1="375" y1="70" x2="375" y2="118" />
                   <rect class="node" x="250" y="118" width="250" height="78" rx="8" />
                   <text x="375" y="142" text-anchor="middle" class="strong">Knowledge base</text>
-                  <text x="375" y="164" text-anchor="middle" class="small">tables · columns · business definitions</text>
-                  <text x="375" y="182" text-anchor="middle" class="small">trusted example queries</text>
+                  <text x="375" y="164" text-anchor="middle" class="small">business concepts · tables · columns</text>
+                  <text x="375" y="182" text-anchor="middle" class="small">partitions · filters · joins</text>
                   <line class="edge" x1="290" y1="70" x2="105" y2="118" />
                   <rect class="node" x="20" y="118" width="170" height="46" rx="8" />
                   <text x="105" y="146" text-anchor="middle">Generated SQL + answer</text>
@@ -196,6 +196,7 @@
               <li style="--icon:url(assets/tools/mlflow.svg)">MLflow</li>
               <li style="--icon:url(assets/tools/databricks.svg)">Databricks</li>
               <li style="--icon:url(assets/tools/apachespark.svg)">PySpark</li>
+              <li style="--icon:url(assets/tools/claude.svg)">Claude</li>
             </ul>
             </div>
             <button type="button" class="toggle" aria-expanded="false" aria-controls="p-workload" aria-label="Show details: Daily workload forecasting with quantile predictions"><span class="toggle-icon" aria-hidden="true"></span></button>
