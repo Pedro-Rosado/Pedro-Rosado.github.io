@@ -12,12 +12,16 @@
   --hairline: #2c2c2e;      /* borders and dividers */
   --text: #f5f5f7;          /* primary text */
   --muted: #86868b;         /* secondary text */
-  --link: #2997ff;          /* links, buttons, focus */
-  --link-hover: #47a6ff;
-  --warn: #ff9f0a;          /* risk in charts (waste, stockouts) */
-  --glow-a: #64d2ff;        /* gradient headline, start */
-  --glow-b: #2997ff;        /* gradient headline, middle */
-  --glow-c: #bf5af2;        /* gradient headline, end */
+  --link: #ff9f0a;          /* amber: links, buttons, focus */
+  --link-hover: #ffb340;
+  --warn: #ff453a;          /* red: risk in charts (waste, stockouts), kept apart from the amber accent */
+  --glow-a: #ffd60a;        /* gradient headline, start (yellow) */
+  --glow-b: #ff9f0a;        /* gradient headline, middle (amber) */
+  --glow-c: #ff6a3d;        /* gradient headline, end (orange) */
+  --ga-rgb: 255, 214, 10;   /* same three colours as RGB triplets, for glows */
+  --gb-rgb: 255, 159, 10;
+  --gc-rgb: 255, 106, 61;
+  --on-link: #000000;       /* text on an accent-coloured fill */
   color-scheme: dark;
 
   /* Type: SF Pro on Apple devices, Inter everywhere else */
@@ -89,7 +93,7 @@ a:focus-visible, button:focus-visible {
   top: 0;
   z-index: 50;
   background: var(--link);
-  color: #fff;
+  color: var(--on-link);
   padding: 0.5rem 1rem;
   border-radius: 0 0 8px 0;
 }
@@ -198,7 +202,7 @@ a:focus-visible, button:focus-visible {
 .nav ul a.is-current { font-weight: 600; }
 
 .nav-cv {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
   border-radius: 980px;
   padding: 0.3rem 0.85rem;
@@ -227,9 +231,9 @@ a:focus-visible, button:focus-visible {
   aspect-ratio: 2 / 1;
   transform: translate(-50%, -50%);
   background:
-    radial-gradient(closest-side at 30% 50%, rgba(100, 210, 255, 0.22), transparent),
-    radial-gradient(closest-side at 55% 45%, rgba(41, 151, 255, 0.24), transparent),
-    radial-gradient(closest-side at 75% 55%, rgba(191, 90, 242, 0.20), transparent);
+    radial-gradient(closest-side at 30% 50%, rgba(var(--ga-rgb), 0.22), transparent),
+    radial-gradient(closest-side at 55% 45%, rgba(var(--gb-rgb), 0.24), transparent),
+    radial-gradient(closest-side at 75% 55%, rgba(var(--gc-rgb), 0.20), transparent);
   filter: blur(40px);
   pointer-events: none;
 }
@@ -294,7 +298,7 @@ a:focus-visible, button:focus-visible {
   padding: 0.8rem 1.5rem;
   border-radius: 980px;
   background: var(--link);
-  color: #fff;
+  color: var(--on-link);
   font-size: var(--t-body);
   font-weight: 500;
   text-align: center;
@@ -304,7 +308,7 @@ a:focus-visible, button:focus-visible {
 .button:hover { background: var(--link-hover); text-decoration: none; }
 .button:active { transform: scale(0.97); }
 .button-secondary { background: transparent; color: var(--link); }
-.button-secondary:hover { background: var(--link); color: #fff; }
+.button-secondary:hover { background: var(--link); color: var(--on-link); }
 
 .hero-sub {
   display: flex;
@@ -399,8 +403,8 @@ a:focus-visible, button:focus-visible {
 /* The feature tile: Applied AI, with the gradient on its title */
 .cap-feature {
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(41, 151, 255, 0.22), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgba(191, 90, 242, 0.16), transparent 60%),
+    radial-gradient(120% 140% at 100% 0%, rgba(var(--gb-rgb), 0.22), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(var(--gc-rgb), 0.16), transparent 60%),
     var(--tile);
 }
 .cap-feature .cap-icon { stroke: var(--glow-a); }
@@ -465,7 +469,7 @@ html:not(.js) .expand-all { display: none; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-bottom: 0.5rem; }
 .tag { font-size: var(--t-micro); font-weight: 600; color: var(--muted); }
-.tag-live { color: var(--warn); }
+.tag-live { color: var(--link); }
 
 .project h3 { font-size: var(--t-h3); line-height: 1.2; margin-bottom: 0.6rem; }
 .summary { color: var(--muted); max-width: 44em; margin-bottom: 1.1rem; }
@@ -581,8 +585,8 @@ html:not(.js) .toggle { display: none; }
 .plot { width: 100%; height: auto; font-family: var(--font); overflow: visible; }
 .plot .axis { stroke: #3a3a3c; stroke-width: 1.25; }
 .plot .guide { stroke: #636366; stroke-width: 1; stroke-dasharray: 3 4; }
-.plot .post-zone { fill: rgba(41, 151, 255, 0.08); }
-.plot .band { fill: rgba(41, 151, 255, 0.25); }
+.plot .post-zone { fill: rgba(var(--gb-rgb), 0.08); }
+.plot .band { fill: rgba(var(--gb-rgb), 0.25); }
 .plot .curve { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
 .plot .curve-main { stroke: var(--text); stroke-width: 2.5; }
 .plot .curve-muted { stroke: #636366; }
@@ -612,7 +616,7 @@ html:not(.js) .toggle { display: none; }
 .diagram { width: 100%; height: auto; font-family: var(--font); font-size: 13px; }
 .diagram .node { fill: var(--tile); stroke: #3a3a3c; stroke-width: 1.25; }
 .diagram .node-strong { fill: var(--tile-raised); stroke: #8e8e93; }
-.diagram .node-accent { fill: rgba(41, 151, 255, 0.18); stroke: var(--link); }
+.diagram .node-accent { fill: rgba(var(--gb-rgb), 0.18); stroke: var(--link); }
 .diagram text { fill: var(--text); }
 .diagram text.strong { font-weight: 600; }
 .diagram text.small { font-size: 11.5px; fill: var(--muted); }
@@ -745,7 +749,7 @@ html:not(.js) .toggle { display: none; }
   padding: clamp(1.5rem, 3.5vw, 2.25rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(41, 151, 255, 0.25), transparent 55%),
+    radial-gradient(120% 120% at 100% 0%, rgba(var(--gb-rgb), 0.25), transparent 55%),
     var(--tile);
 }
 .cv-kicker { font-size: var(--t-small); font-weight: 600; color: var(--muted); margin: 0; }
