@@ -1,18 +1,33 @@
-# pedro-rosado.github.io
+# Pedro Rosado · Data Scientist
 
-Personal portfolio site: projects in demand forecasting, statistics and applied AI.
-Plain HTML and CSS, no build step, hosted on GitHub Pages.
+**[pedro-rosado.github.io](https://pedro-rosado.github.io)**
 
-## Edit
-- Content: `index.html`
-- Style: `styles.css` (colours and type scale are the variables at the top)
-- Behaviour: `main.js` (scroll reveals, counters, nav highlight, tool filter; the page works without it)
-- Project figures: `assets/`
-- Tool logos: `assets/tools/` (Simple Icons, CC0; used as CSS masks, brand colour set per tile in `index.html`)
-- CV: save the PDF as `assets/Pedro-Rosado-CV.pdf` (all CV buttons point there)
+I build machine learning, generative AI, forecasting and causal inference solutions that people use every day, and I measure them by the hours, costs and decisions they change. I lead data science projects end to end at MC Sonae, Portugal's largest retailer, and mentor the junior members of my team.
 
-## Publish
-1. Create a public repository named `Pedro-Rosado.github.io`.
-2. Push these files to the `main` branch.
-3. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. The site goes live at https://pedro-rosado.github.io within a few minutes.
+## Selected work
+
+| Project | What it does | Impact |
+|---|---|---|
+| Self-service data answers with Databricks Genie | Knowledge base of business concepts, tables, partitions and joins that lets non-technical colleagues get SQL answers on their own, and generates project documentation | ~1,000 hours saved per year |
+| Daily workload forecasting | LightGBM models in production with quantile forecasts (P50/P65/P80) for team sizing | Up to €20k saved per month |
+| Optimal pack size | Activity-based costing and forecast-error-driven risk costs, optimized for 40,000 products in 400 stores | €100k saved per year |
+| Difference-in-differences study | Causal effect of lowering the target service level, measured against shadow stores | ~€10k estimated net gain per month |
+| [LLM agent for product recommendations](https://github.com/Pedro-Rosado/LLM-Driven-product-recommender) | Function-calling agent over PostgreSQL and pgvector that only recommends what the data supports | 4 LLMs compared on cost and quality |
+| [Demand forecasting, from forecast to decision](https://github.com/Pedro-Rosado/retail-demand-forecasting) | Global LightGBM models on 30,490 daily series, with stockout diagnostics | In progress |
+| [Sexism detection and annotator bias](https://github.com/Pedro-Rosado/sexism-detection-annotator-bias) | How much a label depends on who annotates it, and whether that helps a classifier | 0.87 AUC |
+
+Work projects are described without confidential data.
+
+## Toolkit
+
+Python, SQL, PySpark, Databricks, pandas, NumPy, scikit-learn, LightGBM, PyTorch, TensorFlow, MLflow, LangChain, Claude, Azure, Google Cloud, AWS, Docker, Git, Power BI and Qlik.
+
+## Contact
+
+- Email: [pmiguelrosado@gmail.com](mailto:pmiguelrosado@gmail.com)
+- LinkedIn: [linkedin.com/in/pedromsrosado](https://www.linkedin.com/in/pedromsrosado)
+- CV: [Pedro-Rosado-CV.pdf](assets/Pedro-Rosado-CV.pdf)
+
+---
+
+Logos from [Simple Icons](https://simpleicons.org) (CC0).
