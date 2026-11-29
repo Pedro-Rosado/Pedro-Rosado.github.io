@@ -1,5 +1,6 @@
 /* ------------------------------------------------------------------
    main.js: small progressive enhancements, no dependencies.
+   (The "js" class on <html> is set inline in <head> to avoid a flash.)
    The page is fully readable without this file; it only adds motion.
 ------------------------------------------------------------------- */
 (function () {
@@ -8,8 +9,6 @@
   // Respect users who asked the OS for less motion
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Tell the CSS that JS is running, so hidden-until-revealed styles apply
-  document.documentElement.classList.add("js");
 
   /* --------------------------------------------------------------
      1. Reveal elements as they scroll into view
@@ -32,41 +31,7 @@
   }
 
   /* --------------------------------------------------------------
-     2. Count the headline numbers up from zero
-  -------------------------------------------------------------- */
-  var formatter = new Intl.NumberFormat("en-GB");
-
-  function countUp(el) {
-    var target = Number(el.getAttribute("data-target"));
-    var duration = 1400; // ms
-    var start = null;
-
-    function step(timestamp) {
-      if (start === null) start = timestamp;
-      var progress = Math.min((timestamp - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      el.textContent = formatter.format(Math.round(target * eased));
-      if (progress < 1) window.requestAnimationFrame(step);
-    }
-    window.requestAnimationFrame(step);
-  }
-
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countUp(entry.target);
-        countObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-
-    document.querySelectorAll(".count").forEach(function (el) {
-      countObserver.observe(el);
-    });
-  }
-
-  /* --------------------------------------------------------------
-     3. Reading progress bar and highlighted section in the nav
+     2. Reading progress bar and highlighted section in the nav
   -------------------------------------------------------------- */
   var bar = document.querySelector(".progress span");
   var header = document.querySelector(".site-header");
@@ -103,7 +68,7 @@
   onScroll();
 
   /* --------------------------------------------------------------
-     4. Filter the tools grid by category
+     3. Filter the tools grid by category
   -------------------------------------------------------------- */
   var chips = document.querySelectorAll(".chip");
   var tools = document.querySelectorAll(".tool");
@@ -126,7 +91,7 @@
   });
 
   /* --------------------------------------------------------------
-     5. Tool tiles: a soft glow that follows the pointer
+     4. Tool tiles: a soft glow that follows the pointer
   -------------------------------------------------------------- */
   tools.forEach(function (tool) {
     tool.addEventListener("pointermove", function (e) {
@@ -135,4 +100,45 @@
       tool.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+  /* --------------------------------------------------------------
+     5. Collapsible projects
+     Collapsed bodies are made `inert`, so hidden links cannot be
+     reached with the keyboard or read by screen readers.
+  -------------------------------------------------------------- */
+  var projects = document.querySelectorAll(".project");
+  var expandAll = document.querySelector(".expand-all");
+
+  function setOpen(project, open) {
+    var button = project.querySelector(".toggle");
+    var body = project.querySelector(".project-body");
+    project.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Hide details" : "Show details";
+    if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
+  }
+
+  function syncExpandAll() {
+    // The global button reflects whether every project is open
+    var allOpen = Array.prototype.every.call(projects, function (p) {
+      return p.classList.contains("is-open");
+    });
+    expandAll.textContent = allOpen ? "Collapse all" : "Expand all";
+    expandAll.setAttribute("data-expanded", String(allOpen));
+  }
+
+  projects.forEach(function (project) {
+    setOpen(project, false); // start collapsed
+    project.querySelector(".toggle").addEventListener("click", function () {
+      setOpen(project, !project.classList.contains("is-open"));
+      syncExpandAll();
+    });
+  });
+
+  if (expandAll) {
+    expandAll.addEventListener("click", function () {
+      var open = expandAll.getAttribute("data-expanded") !== "true";
+      projects.forEach(function (p) { setOpen(p, open); });
+      syncExpandAll();
+    });
+  }
 })();
