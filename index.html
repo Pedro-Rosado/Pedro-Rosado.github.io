@@ -352,7 +352,48 @@
           </div>
         </article>
 
-        <!-- Project 5: LLM recommender (open source) -->
+        <!-- Project 5: demand forecasting (open source, finished) -->
+        <article class="project reveal">
+          <div class="project-head">
+            <div class="metric"><span class="metric-value">−29%</span><span class="metric-label">stock for the same 95% fill rate</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Forecasting</span><span class="tag">Open source</span></p>
+            <h3>Demand forecasting, from forecast to decision</h3>
+            <p class="summary">Daily forecasts for 30,490 product × store series, judged by the stock they save: global LightGBM models need 29% less stock than the best baseline to reach the same 95% fill rate.</p>
+            <ul class="stack" aria-label="Tools used">
+              <li style="--icon:url(assets/tools/python.svg)">Python</li>
+              <li class="no-icon">Polars</li>
+              <li class="no-icon">LightGBM</li>
+              <li class="no-icon">Optuna</li>
+              <li class="no-icon">statsforecast</li>
+            </ul>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-m5" aria-label="Show details: Demand forecasting, from forecast to decision"><span class="toggle-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="project-body" id="p-m5">
+            <div class="project-body-inner">
+              <div>
+                <dl class="facts">
+                  <dt>Approach</dt>
+                  <dd>Global LightGBM models with a Tweedie loss, one per horizon block and category, on Walmart M5 data. Rolling backtest over 4 origins, scored with WRMSSE, WAPE at decision levels and bias.</dd>
+                  <dt>Stockouts</dt>
+                  <dd>60–85% of series are intermittent, and probable stockouts hide demand. Dropping stockout days from training was the single biggest gain.</dd>
+                  <dt>Accuracy</dt>
+                  <dd>WRMSSE <strong>0.632</strong> against 0.741 for the best baseline, better at all 12 levels of the hierarchy.</dd>
+                  <dt>Decision</dt>
+                  <dd>Conformal quantiles feed an order-up-to simulation: <strong>29% less stock</strong> for a 95% fill rate. Scaling to 400 stores × 40,000 items is estimated at about $8k of compute a year.</dd>
+                </dl>
+                <a class="chevron-link" href="https://github.com/Pedro-Rosado/retail-forecasting">View the code on GitHub</a>
+              </div>
+              <figure class="project-figure">
+                <img class="img-dark" src="assets/forecasting_stock_vs_service.png" alt="Fill rate against average stock on hand for three models. Both LightGBM variants reach each fill rate with less stock than the weekday moving average baseline; the masked-target variant needs the least." loading="lazy" width="988" height="625">
+                <figcaption>Stock against service under the same ordering policy: better forecasts reach the same fill rate with less stock.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: LLM recommender (open source) -->
         <article class="project reveal">
           <div class="project-head">
             <div class="metric"><span class="metric-value">4</span><span class="metric-label">LLMs compared on cost and quality</span></div>
@@ -408,42 +449,6 @@
                   <text x="260" y="277" text-anchor="middle">PostgreSQL + pgvector</text>
                 </svg>
                 <figcaption>Four tools and one database: SQL, a co-purchase graph and vectors side by side.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 6: demand forecasting (open source) -->
-        <article class="project reveal">
-          <div class="project-head">
-            <div class="metric"><span class="metric-value">30,490</span><span class="metric-label">series forecast every day</span></div>
-            <div class="project-main">
-            <p class="tags"><span class="tag tag-live">In progress</span><span class="tag">Forecasting</span><span class="tag">Open source</span></p>
-            <h3>Demand forecasting, from forecast to decision</h3>
-            <p class="summary">How accurate does a daily forecast need to be for 30,490 product × store series, and what is each point of error worth?</p>
-            <ul class="stack" aria-label="Tools used">
-              <li style="--icon:url(assets/tools/python.svg)">Python</li>
-              <li class="no-icon">Polars</li>
-              <li class="no-icon">LightGBM</li>
-              <li class="no-icon">statsforecast</li>
-            </ul>
-            </div>
-            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-m5" aria-label="Show details: Demand forecasting, from forecast to decision"><span class="toggle-icon" aria-hidden="true"></span></button>
-          </div>
-          <div class="project-body" id="p-m5">
-            <div class="project-body-inner">
-              <div>
-                <dl class="facts">
-                  <dt>Approach</dt>
-                  <dd>Global LightGBM models with a Tweedie loss, direct by horizon block. Rolling-origin backtest scored with WRMSSE, WAPE at the levels where decisions are made, and bias by segment.</dd>
-                  <dt>So far</dt>
-                  <dd>60–85% of series are intermittent, and probable stockouts hide demand on up to 14% of selling days. A weekday profile is the baseline to beat, at WRMSSE 0.741.</dd>
-                </dl>
-                <a class="chevron-link" href="https://github.com/Pedro-Rosado/retail-demand-forecasting">View the code on GitHub</a>
-              </div>
-              <figure class="project-figure">
-                <img class="img-dark" src="assets/stockout_example.png" alt="Daily sales of one fast-moving item drop to zero for two weeks and then recover, a probable stockout highlighted." loading="lazy" width="1200" height="480">
-                <figcaption>Zero sales are often not zero demand: a probable stockout flagged by the diagnostics.</figcaption>
               </figure>
             </div>
           </div>
