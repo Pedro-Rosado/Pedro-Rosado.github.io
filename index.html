@@ -352,6 +352,83 @@
           </div>
         </article>
 
+        <!-- Project: fuel prices assistant (open source, live) -->
+        <article class="project reveal">
+          <div class="project-head">
+            <div class="metric"><span class="metric-value">€0</span><span class="metric-label">to host, live with free models</span></div>
+            <div class="project-main">
+            <p class="tags"><span class="tag">Generative AI</span><span class="tag">Open source</span><span class="tag">Live</span></p>
+            <h3>AI assistant for Portuguese fuel prices</h3>
+            <p class="summary">Ask in Portuguese where fuel is cheapest near a place or along a route, or whether a cheaper station is worth the drive. Answers come from official DGEG data, and every price in them is checked before the user sees it.</p>
+            <ul class="stack" aria-label="Tools used">
+              <li style="--icon:url(assets/tools/python.svg)">Python</li>
+              <li style="--icon:url(assets/tools/langchain.svg)">LangChain</li>
+              <li style="--icon:url(assets/tools/sql.svg)">PostgreSQL</li>
+              <li class="no-icon">FastAPI</li>
+              <li class="no-icon">Langfuse</li>
+            </ul>
+            </div>
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="p-fuel" aria-label="Show details: AI assistant for Portuguese fuel prices"><span class="toggle-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="project-body" id="p-fuel">
+            <div class="project-body-inner">
+              <div>
+                <dl class="facts">
+                  <dt>Approach</dt>
+                  <dd>A LangChain agent with four coarse tools (cheapest nearby, cheapest on a route, is it worth the drive, station details) over daily DGEG prices in PostgreSQL with PostGIS. Free open models in a ladder, with a fallback chain across providers.</dd>
+                  <dt>Grounding</dt>
+                  <dd>The model never writes a price: it writes tags that the server fills from the tool results. A validator rejects any answer that cites data the tools did not return; after two rejections a larger model answers, and if that fails, a deterministic answer is built from the data.</dd>
+                  <dt>Evaluation</dt>
+                  <dd>30 test questions with deterministic checks and an LLM judge whose scores only count once they agree with blind human labels (Cohen's kappa ≥ 0.8).</dd>
+                  <dt>Deployment</dt>
+                  <dd>API on Vercel, page with a map on GitHub Pages, traces in Langfuse, <strong>no payment card anywhere</strong>. Per-IP and daily caps protect the free quotas, with cached answers when the cap is reached.</dd>
+                </dl>
+                <a class="chevron-link" href="https://pedro-rosado.github.io/fuel-assistant-pt/" style="margin-right: 1.25rem">Try the live assistant</a>
+                <a class="chevron-link" href="https://github.com/Pedro-Rosado/fuel-assistant-pt">View the code on GitHub</a>
+              </div>
+              <figure class="project-figure">
+                <svg class="diagram" viewBox="0 0 520 340" role="img" aria-labelledby="fuel-title">
+                  <title id="fuel-title">A question goes to an agent on a free model, which calls one of four tools; a validator checks every number in the answer before it reaches the user, and a rejected answer goes back to a larger model</title>
+                  <defs>
+                    <marker id="fuel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path class="arrow-head" d="M0,0 L10,5 L0,10 z" />
+                    </marker>
+                  </defs>
+                  <rect class="node node-strong" x="150" y="8" width="220" height="40" rx="8" />
+                  <text x="260" y="33" text-anchor="middle">Question in Portuguese</text>
+                  <line class="edge" x1="260" y1="48" x2="260" y2="76" marker-end="url(#fuel-arrow)" />
+                  <rect class="node node-accent" x="150" y="78" width="220" height="40" rx="8" />
+                  <text x="260" y="103" text-anchor="middle">Agent on a free model</text>
+                  <line class="edge" x1="260" y1="118" x2="94" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="210" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="326" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="442" y2="150" />
+                  <rect class="node" x="40" y="150" width="108" height="44" rx="8" />
+                  <text x="94" y="177" text-anchor="middle">Nearby</text>
+                  <rect class="node" x="156" y="150" width="108" height="44" rx="8" />
+                  <text x="210" y="177" text-anchor="middle">On a route</text>
+                  <rect class="node" x="272" y="150" width="108" height="44" rx="8" />
+                  <text x="326" y="177" text-anchor="middle">Worth it?</text>
+                  <rect class="node" x="388" y="150" width="108" height="44" rx="8" />
+                  <text x="442" y="177" text-anchor="middle">Station info</text>
+                  <line class="edge" x1="94" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="210" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="326" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="442" y1="194" x2="260" y2="226" />
+                  <rect class="node node-strong" x="130" y="226" width="260" height="40" rx="8" />
+                  <text x="260" y="251" text-anchor="middle">Validator checks every number</text>
+                  <path class="edge edge-accent" d="M390,246 H510 V98 H372" fill="none" marker-end="url(#fuel-arrow)" />
+                  <text x="440" y="90" text-anchor="middle" class="small">rejected: larger model</text>
+                  <line class="edge" x1="260" y1="266" x2="260" y2="294" marker-end="url(#fuel-arrow)" />
+                  <rect class="node node-accent" x="150" y="296" width="220" height="38" rx="8" />
+                  <text x="260" y="320" text-anchor="middle">Answer with a map</text>
+                </svg>
+                <figcaption>The model chooses the tools and writes the text; the numbers always come from the data.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
         <!-- Project 5: demand forecasting (open source, finished) -->
         <article class="project reveal">
           <div class="project-head">
