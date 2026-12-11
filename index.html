@@ -357,9 +357,9 @@
           <div class="project-head">
             <div class="metric"><span class="metric-value">€0</span><span class="metric-label">to host, live with free models</span></div>
             <div class="project-main">
-            <p class="tags"><span class="tag">Generative AI</span><span class="tag">Open source</span><span class="tag">Live</span></p>
+            <p class="tags"><span class="tag">Generative AI</span><span class="tag">RAG</span><span class="tag">Open source</span><span class="tag">Live</span></p>
             <h3>AI assistant for Portuguese fuel prices</h3>
-            <p class="summary">Ask in Portuguese where fuel is cheapest near a place or along a route, or whether a cheaper station is worth the drive. Answers come from official DGEG data, and every price in them is checked before the user sees it.</p>
+            <p class="summary">Ask in Portuguese where fuel is cheapest near a place or along a route, whether a cheaper station is worth the drive, or how much of the price is tax. Prices come from official DGEG data, explanations from ERSE documents, and every number is checked before the user sees it.</p>
             <ul class="stack" aria-label="Tools used">
               <li style="--icon:url(assets/tools/python.svg)">Python</li>
               <li style="--icon:url(assets/tools/langchain.svg)">LangChain</li>
@@ -375,9 +375,11 @@
               <div>
                 <dl class="facts">
                   <dt>Approach</dt>
-                  <dd>A LangChain agent with four coarse tools (cheapest nearby, cheapest on a route, is it worth the drive, station details) over daily DGEG prices in PostgreSQL with PostGIS. Free open models in a ladder, with a fallback chain across providers.</dd>
+                  <dd>A LangChain agent with five coarse tools (cheapest nearby, cheapest on a route, is it worth the drive, station details, search the ERSE documents) over daily DGEG prices in PostgreSQL with PostGIS. Free open models in a ladder, with a fallback chain across providers.</dd>
+                  <dt>Cited answers</dt>
+                  <dd>Questions about taxes and how prices are formed are answered only from ERSE documents, found with hybrid search, and every answer cites its dated sources.</dd>
                   <dt>Grounding</dt>
-                  <dd>The model never writes a price: it writes tags that the server fills from the tool results. A validator rejects any answer that cites data the tools did not return; after two rejections a larger model answers, and if that fails, a deterministic answer is built from the data.</dd>
+                  <dd>The model never writes a price: it writes tags that the server fills from the tool results. A validator rejects any answer that cites a price, distance or number the tools did not return; after two rejections a larger model answers, and if that fails, a deterministic answer is built from the data.</dd>
                   <dt>Evaluation</dt>
                   <dd>30 test questions with deterministic checks and an LLM judge whose scores only count once they agree with blind human labels (Cohen's kappa ≥ 0.8).</dd>
                   <dt>Deployment</dt>
@@ -387,8 +389,11 @@
                 <a class="chevron-link" href="https://github.com/Pedro-Rosado/fuel-assistant-pt">View the code on GitHub</a>
               </div>
               <figure class="project-figure">
-                <svg class="diagram" viewBox="0 0 520 340" role="img" aria-labelledby="fuel-title">
-                  <title id="fuel-title">A question goes to an agent on a free model, which calls one of four tools; a validator checks every number in the answer before it reaches the user, and a rejected answer goes back to a larger model</title>
+                <a href="assets/fuel-assistant-full.webp" target="_blank" rel="noopener" class="shot-link" aria-label="Open the full-size screenshot">
+                  <img class="shot" src="assets/fuel-assistant.webp" alt="The live assistant: asked for cheap diesel in Matosinhos, it lists the three cheapest stations with prices and shows them on a map; asked how much of the price is tax, it answers with figures cited from ERSE documents." loading="lazy" width="874" height="784">
+                </a>
+                <svg class="diagram" viewBox="0 0 520 340" role="img" aria-labelledby="fuel-title" style="margin-top: 1.25rem">
+                  <title id="fuel-title">A question goes to an agent on a free model, which calls one of five tools; a validator checks every number in the answer before it reaches the user, and a rejected answer goes back to a larger model</title>
                   <defs>
                     <marker id="fuel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                       <path class="arrow-head" d="M0,0 L10,5 L0,10 z" />
@@ -399,22 +404,26 @@
                   <line class="edge" x1="260" y1="48" x2="260" y2="76" marker-end="url(#fuel-arrow)" />
                   <rect class="node node-accent" x="150" y="78" width="220" height="40" rx="8" />
                   <text x="260" y="103" text-anchor="middle">Agent on a free model</text>
-                  <line class="edge" x1="260" y1="118" x2="94" y2="150" />
-                  <line class="edge" x1="260" y1="118" x2="210" y2="150" />
-                  <line class="edge" x1="260" y1="118" x2="326" y2="150" />
-                  <line class="edge" x1="260" y1="118" x2="442" y2="150" />
-                  <rect class="node" x="40" y="150" width="108" height="44" rx="8" />
-                  <text x="94" y="177" text-anchor="middle">Nearby</text>
-                  <rect class="node" x="156" y="150" width="108" height="44" rx="8" />
-                  <text x="210" y="177" text-anchor="middle">On a route</text>
-                  <rect class="node" x="272" y="150" width="108" height="44" rx="8" />
-                  <text x="326" y="177" text-anchor="middle">Worth it?</text>
-                  <rect class="node" x="388" y="150" width="108" height="44" rx="8" />
-                  <text x="442" y="177" text-anchor="middle">Station info</text>
-                  <line class="edge" x1="94" y1="194" x2="260" y2="226" />
-                  <line class="edge" x1="210" y1="194" x2="260" y2="226" />
-                  <line class="edge" x1="326" y1="194" x2="260" y2="226" />
-                  <line class="edge" x1="442" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="260" y1="118" x2="72" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="168" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="264" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="360" y2="150" />
+                  <line class="edge" x1="260" y1="118" x2="456" y2="150" />
+                  <rect class="node" x="28" y="150" width="88" height="44" rx="8" />
+                  <text x="72" y="177" text-anchor="middle">Nearby</text>
+                  <rect class="node" x="124" y="150" width="88" height="44" rx="8" />
+                  <text x="168" y="177" text-anchor="middle">On a route</text>
+                  <rect class="node" x="220" y="150" width="88" height="44" rx="8" />
+                  <text x="264" y="177" text-anchor="middle">Worth it?</text>
+                  <rect class="node" x="316" y="150" width="88" height="44" rx="8" />
+                  <text x="360" y="177" text-anchor="middle">Station info</text>
+                  <rect class="node" x="412" y="150" width="88" height="44" rx="8" />
+                  <text x="456" y="177" text-anchor="middle">ERSE docs</text>
+                  <line class="edge" x1="72" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="168" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="264" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="360" y1="194" x2="260" y2="226" />
+                  <line class="edge" x1="456" y1="194" x2="260" y2="226" />
                   <rect class="node node-strong" x="130" y="226" width="260" height="40" rx="8" />
                   <text x="260" y="251" text-anchor="middle">Validator checks every number</text>
                   <path class="edge edge-accent" d="M390,246 H510 V98 H372" fill="none" marker-end="url(#fuel-arrow)" />
@@ -423,7 +432,7 @@
                   <rect class="node node-accent" x="150" y="296" width="220" height="38" rx="8" />
                   <text x="260" y="320" text-anchor="middle">Answer with a map</text>
                 </svg>
-                <figcaption>The model chooses the tools and writes the text; the numbers always come from the data.</figcaption>
+                <figcaption>The live assistant (click to enlarge) and how it works: the model chooses the tools and writes the text; the numbers always come from the data.</figcaption>
               </figure>
             </div>
           </div>
