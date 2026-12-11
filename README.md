@@ -12,6 +12,7 @@ I build machine learning, generative AI, forecasting and causal inference soluti
 | Daily workload forecasting | LightGBM models in production with quantile forecasts (P50/P65/P80) for team sizing | Up to €20k saved per month |
 | Optimal pack size | Activity-based costing and forecast-error-driven risk costs, optimized for 40,000 products in 400 stores | €100k saved per year |
 | Difference-in-differences study | Causal effect of lowering the target service level, measured against shadow stores | ~€10k estimated net gain per month |
+| [AI assistant for Portuguese fuel prices](https://github.com/Pedro-Rosado/fuel-assistant-pt) | LangChain agent over daily DGEG prices, with a validator that checks every number against the tool results | Live, €0 to host |
 | [Demand forecasting, from forecast to decision](https://github.com/Pedro-Rosado/retail-forecasting) | Global LightGBM models on 30,490 daily series, with stockout-aware training and conformal quantiles feeding an inventory simulation | 29% less stock for a 95% fill rate |
 | [LLM agent for product recommendations](https://github.com/Pedro-Rosado/LLM-Driven-product-recommender) | Function-calling agent over PostgreSQL and pgvector that only recommends what the data supports | 4 LLMs compared on cost and quality |
 | [Sexism detection and annotator bias](https://github.com/Pedro-Rosado/sexism-detection-annotator-bias) | How much a label depends on who annotates it, and whether that helps a classifier | 0.87 AUC |
