@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  Source of assets/Pedro-Rosado-CV.pdf (one A4 page).
+  Edit this file, then rebuild the PDF with:  node cv/build-cv.js
+  Layout mirrors the original CV: Liberation Sans (Arial metrics), 9.5pt body,
+  10pt section titles with a rule, en-dash bullets with a hanging indent.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pedro Rosado – CV</title>
+<meta name="author" content="Pedro Rosado">
+<style>
+  @page { size: A4; margin: 31pt 38pt 28pt 38pt; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    line-height: 11.9pt;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  h1 { font-size: 13pt; line-height: 16pt; text-align: center; font-weight: 700; }
+  .contact { text-align: center; margin-top: 1pt; }
+  .contact a { color: #0563c1; text-decoration: underline; text-decoration-thickness: 0.5pt; }
+  .contact .sep { padding: 0 0.4em; }
+  .contact { white-space: nowrap; }
+
+  /* Sections */
+  h2 {
+    font-size: 10pt; line-height: 12pt; font-weight: 700; text-transform: uppercase;
+    border-bottom: 0.75pt solid #000; padding-bottom: 1pt;
+    margin: 6.5pt 0 3pt;
+  }
+  .row { display: flex; justify-content: space-between; font-weight: 700; }
+  .role { font-weight: 700; font-style: italic; }
+  .entry + .entry { margin-top: 3pt; }
+
+  /* En-dash bullets with a 15pt hanging indent, justified like the original */
+  ul { list-style: none; }
+  li { position: relative; padding-left: 15pt; text-align: justify; margin-top: 0.6pt; }
+  li::before { content: "–"; position: absolute; left: 0; }
+  li b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Pedro Rosado, Data Scientist</h1>
+<p class="contact">
+  pmiguelrosado@gmail.com<span class="sep">|</span><a href="https://www.linkedin.com/in/pedromsrosado/">linkedin.com/in/pedromsrosado</a><span class="sep">|</span><a href="https://pedro-rosado.github.io/">pedro-rosado.github.io</a><span class="sep">|</span><a href="https://github.com/Pedro-Rosado">github.com/Pedro-Rosado</a>
+</p>
+
+<h2>Summary</h2>
+<p style="text-align: justify">Data Scientist at MC Sonae, Portugal’s largest retailer, leading data science projects end-to-end, from scoping to production and monitoring, and mentoring junior team members. Hands-on with production forecasting (LightGBM, quantile prediction), causal inference (difference-in-differences), large-scale optimization and LLM applications, with production-grade Python, PySpark and advanced SQL on billion-row tables.</p>
+
+<h2>Work Experience</h2>
+<div class="entry">
+  <div class="row"><span>MC Sonae, Porto</span><span>Sep 2023 – Present</span></div>
+  <div class="role">Data Scientist</div>
+  <ul>
+    <li>Led the build and production deployment of LightGBM models forecasting daily warehouse workload, with quantile forecasts (P50/P65/P80), Optuna and MLflow; data-driven team sizing saves up to €20K per month.</li>
+    <li>Built a domain ontology and knowledge base for Databricks Genie (business rules, tables, partitions, filters and joins) so non-technical colleagues get correct SQL answers on their own; about 1,000 hours saved per year.</li>
+    <li>Led a large-scale optimization of the pack size for 40,000 products in 400 stores, with activity-based costing and forecast-error-driven stockout and waste costs; about €100K saved per year, and stockouts and excess stock down by over 20% in some cases.</li>
+    <li>Evaluated a store pilot lowering the safety-stock service level with difference-in-differences (pilot vs. comparison stores) and bootstrap confidence intervals: a 1–3 pp cut, depending on item-store, reduced store inventory and shrink with no significant impact on stockouts or sales, for an estimated net gain of about €10K per month.</li>
+    <li>Defined forecast-quality metrics (WAPE, MAPE, bias) and automated a weekly monitoring report within the daily Databricks forecasting job to surface accuracy shifts per site.</li>
+    <li>Led the build of a parametrized, rules-based decision engine in Databricks that sets the replenishment unit for every item-store, with versioned rules, a precedence hierarchy of exceptions and automated change detection.</li>
+    <li>Built ML and regression models linking operational parameters to productivity, including a multiple linear regression splitting fixed vs. variable task time that underpins the annual budget for network expansion.</li>
+    <li>Adopted AI-assisted development (Claude, including custom agent skills) to speed up delivery of analytical tools, interactive dashboards and standardized management reports.</li>
+    <li>Delivered analytics across 1.5K+ suppliers, 70K+ products and 300+ stores for 50+ stakeholders.</li>
+    <li>Mentored junior team members every day, with technical and business guidance.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+<ul>
+  <li><b>Live fuel prices AI assistant</b> (Python, LangChain, PostGIS, FastAPI): LLM agent over official DGEG data; a validator checks every price against the tool results; model fallback, calibrated LLM judge, €0 hosting.</li>
+  <li><b>Retail demand forecasting, from forecast to decision</b> (Python, Polars, LightGBM, statsforecast): 30,490 daily series (M5), stockout-aware training and conformal quantiles in an inventory simulation; 29% less stock for a 95% fill rate.</li>
+  <li><b>Agentic LLM product recommender</b> (Python, PostgreSQL/pgvector): function-calling agent over SQL filters, co-purchase affinity and vector search; QA battery and cost-quality comparison of four models.</li>
+  <li><b>Sexism detection and annotator bias</b> (MSc Data Science, Python): sentence embeddings beat hand-crafted features (0.87 vs. 0.79 AUC); demographics explain only 11% of annotator leniency.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span>University of Porto, Portugal</span><span>2024 – 2026</span></div>
+  <div class="role">MSc Data Science</div>
+  <ul><li>Focus: statistics, machine learning, time series and big data; ML projects with XGBoost and random forests.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span>University of Coimbra, Portugal</span><span>2021 – 2023</span></div>
+  <div class="role">MSc Industrial Engineering and Management</div>
+  <ul><li>Thesis on improving an industrial process with modified lean and kaizen; Erasmus+ exchange, University of Ljubljana.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span>University of Coimbra, Portugal</span><span>2018 – 2021</span></div>
+  <div class="role">BA Industrial Engineering and Management</div>
+  <ul><li>Lean Six Sigma certification; invited to serve as a lecturer in later editions of the course.</li></ul>
+</div>
+
+<h2>Skills</h2>
+<ul>
+  <li><b>Machine learning &amp; statistics:</b> time series forecasting, causal inference (difference-in-differences), bootstrapping, quantile regression, conformal prediction, gradient boosting (LightGBM, XGBoost), mathematical optimization.</li>
+  <li><b>LLMs &amp; NLP:</b> tool-calling agents (LangChain), Databricks Genie knowledge bases, output validation, vector search (pgvector), LLM-as-judge evaluation, ontology design, Claude.</li>
+  <li><b>Data &amp; engineering:</b> Python (pandas, Polars, NumPy, scikit-learn, PyTorch, TensorFlow), advanced SQL (Spark SQL, PostgreSQL, PostGIS), PySpark, Databricks, Delta Lake, MLflow, FastAPI, Docker, Git, pytest.</li>
+  <li><b>Cloud &amp; BI:</b> Azure, AWS, Google Cloud, Power BI, MicroStrategy, Qlik, Excel, HTML reporting.</li>
+  <li><b>Languages:</b> English (C2 – Advanced), Portuguese (Native).</li>
+</ul>
+
+
+</body>
+</html>
