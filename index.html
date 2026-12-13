@@ -352,19 +352,21 @@
           </div>
         </article>
 
-        <!-- Project: fuel prices assistant (open source, live) -->
+        <!-- Project: fuel prices assistant (open source, live, finished) -->
         <article class="project reveal">
           <div class="project-head">
-            <div class="metric"><span class="metric-value">€0</span><span class="metric-label">to host, live with free models</span></div>
+            <div class="metric"><span class="metric-value">95%</span><span class="metric-label">of 39 test questions pass, live at €0</span></div>
             <div class="project-main">
             <p class="tags"><span class="tag">Generative AI</span><span class="tag">RAG</span><span class="tag">Open source</span><span class="tag">Live</span></p>
             <h3>AI assistant for Portuguese fuel prices</h3>
-            <p class="summary">Ask in Portuguese where fuel is cheapest near a place or along a route, whether a cheaper station is worth the drive, or how much of the price is tax. Prices come from official DGEG data, explanations from ERSE documents, and every number is checked before the user sees it.</p>
+            <p class="summary">Ask in Portuguese where fuel is cheapest near a place or along a route, whether a cheaper station is worth the drive, or how much of the price is tax. Prices come from official DGEG data, explanations from ERSE documents, and every number is checked before the user sees it. The same tools also run as an MCP server.</p>
             <ul class="stack" aria-label="Tools used">
               <li style="--icon:url(assets/tools/python.svg)">Python</li>
               <li style="--icon:url(assets/tools/langchain.svg)">LangChain</li>
               <li style="--icon:url(assets/tools/sql.svg)">PostgreSQL</li>
+              <li class="no-icon">pgvector</li>
               <li class="no-icon">FastAPI</li>
+              <li class="no-icon">MCP</li>
               <li class="no-icon">Langfuse</li>
             </ul>
             </div>
@@ -375,13 +377,13 @@
               <div>
                 <dl class="facts">
                   <dt>Approach</dt>
-                  <dd>A LangChain agent with five coarse tools (cheapest nearby, cheapest on a route, is it worth the drive, station details, search the ERSE documents) over daily DGEG prices in PostgreSQL with PostGIS. Free open models in a ladder, with a fallback chain across providers.</dd>
+                  <dd>A LangChain agent with five coarse tools (cheapest nearby, cheapest on a route, is it worth the drive, station details, search the ERSE documents) over daily DGEG prices in PostgreSQL with PostGIS. Free open models in a ladder, with a fallback chain across providers. The same five tools are an MCP server, so Claude, Cursor or VS Code can use them directly.</dd>
                   <dt>Cited answers</dt>
-                  <dd>Questions about taxes and how prices are formed are answered only from ERSE documents, found with hybrid search, and every answer cites its dated sources.</dd>
+                  <dd>Questions about taxes and how prices are formed are answered only from ERSE documents, found with hybrid search (full-text and pgvector embeddings fused with Reciprocal Rank Fusion). Every number in a cited sentence must appear in the cited passage, and sources are listed with their date.</dd>
                   <dt>Grounding</dt>
                   <dd>The model never writes a price: it writes tags that the server fills from the tool results. A validator rejects any answer that cites a price, distance or number the tools did not return; after two rejections a larger model answers, and if that fails, a deterministic answer is built from the data.</dd>
                   <dt>Evaluation</dt>
-                  <dd>30 test questions with deterministic checks and an LLM judge whose scores only count once they agree with blind human labels (Cohen's kappa ≥ 0.8).</dd>
+                  <dd>39 test questions, run up to 3 times each, with deterministic checks: <strong>37 of 39 pass (95%)</strong>, 88% of turns valid at the first try, no fallback answers. An LLM judge was calibrated against 36 human labels; its agreement stayed below Cohen's kappa 0.8, so it is reported for information and only the deterministic checks decide.</dd>
                   <dt>Deployment</dt>
                   <dd>API on Vercel, page with a map on GitHub Pages, traces in Langfuse, <strong>no payment card anywhere</strong>. Per-IP and daily caps protect the free quotas, with cached answers when the cap is reached.</dd>
                 </dl>
