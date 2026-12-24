@@ -873,3 +873,36 @@ html:not(.js) .toggle { display: none; }
 .shot { width: 100%; transition: transform 0.4s ease; }
 .shot-link:hover .shot { transform: scale(1.02); }
 @media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
+
+/* ------------------------------------------------------------------
+   Film: one-minute animated CV
+------------------------------------------------------------------- */
+.film-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 0 120px rgba(var(--gb-rgb), 0.14);
+}
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); }
+.film-play {
+  position: absolute; inset: 0;
+  width: 100%; border: 0; padding: 0; background: none;
+  cursor: pointer;
+}
+.film-play[hidden] { display: none; }
+.film-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: var(--radius-lg); }
+.film-play-icon {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(64px, 11vw, 112px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s var(--ease);
+}
+.film-play-icon::after { /* play triangle, nudged right to look centred */
+  content: ""; position: absolute; inset: 0; background: #000;
+  clip-path: polygon(40% 30%, 40% 70%, 73% 50%);
+}
+.film-play:hover .film-play-icon { transform: translate(-50%, -50%) scale(1.08); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

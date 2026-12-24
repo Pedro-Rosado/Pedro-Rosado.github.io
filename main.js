@@ -172,4 +172,28 @@
       syncExpandAll();
     });
   }
+
+  /* --------------------------------------------------------------
+     7. Film: large play button first, native controls once it runs
+  -------------------------------------------------------------- */
+  var film = document.querySelector(".film-frame video");
+  var filmPlay = document.querySelector(".film-play");
+  if (film && filmPlay) {
+    film.controls = false;
+    filmPlay.hidden = false;
+    var showControls = function () { film.controls = true; filmPlay.hidden = true; };
+    filmPlay.addEventListener("click", function () {
+      showControls();
+      film.focus();
+      var started = film.play();
+      if (started) started.catch(function () {}); // blocked: the native controls are there
+    });
+    // Back to the poster at the end, ready to play again
+    film.addEventListener("ended", function () {
+      if (document.fullscreenElement) return;
+      film.load();
+      film.controls = false;
+      filmPlay.hidden = false;
+    });
+  }
 })();

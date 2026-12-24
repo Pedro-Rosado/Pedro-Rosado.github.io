@@ -56,10 +56,26 @@
           <a class="button button-secondary" href="assets/Pedro-Rosado-CV.pdf" download>Download CV</a>
         </div>
         <p class="hero-sub reveal">
+          <a class="chevron-link" href="#film">Watch the film</a>
           <a class="chevron-link" href="https://github.com/Pedro-Rosado">GitHub</a>
           <a class="chevron-link" href="https://www.linkedin.com/in/pedromsrosado">LinkedIn</a>
         </p>
       </div>
+    </section>
+
+    <!-- ============================================================
+         Film: the CV as a one-minute animation (source in /film)
+    ============================================================= -->
+    <section id="film" class="wrap film" aria-label="My CV in 60 seconds, animated">
+      <div class="film-frame reveal">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/cv-film-poster.webp" aria-describedby="film-text">
+          <source src="assets/cv-film.mp4" type="video/mp4">
+          <a href="assets/cv-film.mp4">Download the film (MP4)</a>
+        </video>
+        <!-- Shown by main.js, which hides the native controls until the film starts -->
+        <button type="button" class="film-play" hidden><span class="film-play-icon" aria-hidden="true"></span><span class="visually-hidden">Play my CV in 60 seconds</span></button>
+      </div>
+      <p id="film-text" class="visually-hidden">Animation with music and no speech. The full stop of "Pedro Rosado." bounces through my studies, my work at MC Sonae, my projects and my tools. Everything in it is also written on this page.</p>
     </section>
 
     <!-- ============================================================
